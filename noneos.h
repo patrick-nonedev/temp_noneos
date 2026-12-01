@@ -515,6 +515,8 @@ extern "C" {
  * (En C no hay `a.b(c)` sobre valores: los builders toman y devuelven
  * system_t por valor y se reasignan. Dentro-afuera anidado tambien vale.)
  * Colecciones (arrays, opts, env) son PROPIAS (strdup); escalares, no.
+ * `system_build()` rechaza strings que no caben en los buffers del API base;
+ * `bootloader.timeout` acepta segundos entre 0 y 3600.
  * free_system() libera lo propio. sys.error != NULL = fallo de build
  * (tensionar OOM o dato invalido en bulk); apply tambien falla alto. */
 
@@ -625,7 +627,7 @@ typedef struct {
     bootloader_t bootloader;
     const char *kernel;
     const char *ramdisk; /* = initrd */
-    int timeout;
+    int timeout; /* segundos: 0..3600 */
     const char *install_path;
     const char *device; /* BIOS: disco entero (ej /dev/vda); UEFI: opcional */
     uefi_bios_t firmware;
